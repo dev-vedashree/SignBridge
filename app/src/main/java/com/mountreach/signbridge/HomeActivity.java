@@ -28,7 +28,7 @@ public class HomeActivity extends AppCompatActivity {
 
             loadFragment(new HomeFragment());
 
-            homeBottomNav.setSelectedItemId(R.id.nev_home);
+            homeBottomNav.setSelectedItemId(R.id.homeBottomNav);
         }
 
 
@@ -44,7 +44,7 @@ public class HomeActivity extends AppCompatActivity {
 
 
                         // HOME
-                        if (itemId == R.id.nav_home) {
+                        if (itemId == R.id.bottomMenuHomeHome) {
 
                             loadFragment(new HomeFragment());
 
@@ -53,7 +53,7 @@ public class HomeActivity extends AppCompatActivity {
 
 
                         // CATEGORIES
-                        else if (itemId == R.id.nav_categories) {
+                        else if (itemId == R.id.bottomMenuHomeCategory) {
 
                             loadFragment(new CategoriesFragment());
 
@@ -62,16 +62,16 @@ public class HomeActivity extends AppCompatActivity {
 
 
                         // FAVORITES
-                        else if (itemId == R.id.nav_favorites) {
+                        else if (itemId == R.id.bottomMenuHomeFavorite) {
 
-                            loadFragment(new FavoritesFragment());
+                            loadFragment(new FavoriteFragment());
 
                             return true;
                         }
 
 
                         // PROFILE
-                        else if (itemId == R.id.nav_profile) {
+                        else if (itemId == R.id.bottomMenuHomeProfile) {
 
                             loadFragment(new ProfileFragment());
 

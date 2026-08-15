@@ -1,6 +1,7 @@
 package com.mountreach.signbridge;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.InputType;
 import android.util.Patterns;
@@ -12,14 +13,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.loopj.android.http.AsyncHttpClient;
-import com.loopj.android.http.AsyncHttpResponseHandler;
-import com.loopj.android.http.RequestParams;
-
-import org.json.JSONObject;
-
-import cz.msebera.android.httpclient.Header;
-
 public class LoginActivity extends AppCompatActivity {
 
     EditText etLoginEmail, etLoginPassword;
@@ -27,7 +20,7 @@ public class LoginActivity extends AppCompatActivity {
     CheckBox cbLoginShowHidePassword;
     androidx.appcompat.widget.AppCompatButton btnLoginLogin;
 
-    AsyncHttpClient client;
+    SharedPreferences preferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,23 +28,19 @@ public class LoginActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_login);
 
-        // Initialization
+        // Initialize views
         etLoginEmail = findViewById(R.id.etLoginEmail);
         etLoginPassword = findViewById(R.id.etLoginPassword);
+        tvLoginForgetPassword = findViewById(R.id.tvLoginForgetPassword);
+        tvLogin = findViewById(R.id.tvLogin);
+        cbLoginShowHidePassword = findViewById(R.id.cbLoginShowHidePassword);
+        btnLoginLogin = findViewById(R.id.btnLoginLogin);
 
-        tvLoginForgetPassword =
-                findViewById(R.id.tvLoginForgetPassword);
-
-        tvLogin =
-                findViewById(R.id.tvLogin);
-
-        cbLoginShowHidePassword =
-                findViewById(R.id.cbLoginShowHidePassword);
-
-        btnLoginLogin =
-                findViewById(R.id.btnLoginLogin);
-
-        client = new AsyncHttpClient();
+        // SharedPreferences
+        preferences = getSharedPreferences(
+                "SignBridgePrefs",
+                MODE_PRIVATE
+        );
 
         // Login button
         btnLoginLogin.setOnClickListener(new View.OnClickListener() {
@@ -116,7 +105,6 @@ public class LoginActivity extends AppCompatActivity {
         );
     }
 
-    // Login Method
     private void loginUser() {
 
         String email =
@@ -125,124 +113,58 @@ public class LoginActivity extends AppCompatActivity {
         String password =
                 etLoginPassword.getText().toString().trim();
 
-        // Validation
+        // Email validation
         if (email.isEmpty()) {
-
             etLoginEmail.setError("Enter your email");
             etLoginEmail.requestFocus();
             return;
         }
 
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-
             etLoginEmail.setError("Enter a valid email");
             etLoginEmail.requestFocus();
             return;
         }
 
+        // Password validation
         if (password.isEmpty()) {
-
             etLoginPassword.setError("Enter your password");
             etLoginPassword.requestFocus();
             return;
         }
 
-        RequestParams params = new RequestParams();
+        // Get saved data
+        String savedEmail =
+                preferences.getString("email", "");
 
-        params.put("email", email);
-        params.put("password", password);
+        String savedPassword =
+                preferences.getString("password", "");
 
-        client.post(
-                Urls.LOGIN_USER_API,
-                params,
-                new AsyncHttpResponseHandler() {
+        // Check login
+        if (email.equals(savedEmail)
+                && password.equals(savedPassword)) {
 
-                    @Override
-                    public void onStart() {
-                        super.onStart();
+            Toast.makeText(
+                    LoginActivity.this,
+                    "Login successful",
+                    Toast.LENGTH_SHORT
+            ).show();
 
-                        btnLoginLogin.setEnabled(false);
-                        btnLoginLogin.setText("Logging in...");
-                    }
+            Intent intent = new Intent(
+                    LoginActivity.this,
+                    HomeActivity.class
+            );
 
-                    @Override
-                    public void onSuccess(
-                            int statusCode,
-                            Header[] headers,
-                            byte[] responseBody) {
+            startActivity(intent);
+            finish();
 
-                        btnLoginLogin.setEnabled(true);
-                        btnLoginLogin.setText("Login");
+        } else {
 
-                        try {
-
-                            String response =
-                                    new String(responseBody);
-
-                            JSONObject jsonObject =
-                                    new JSONObject(response);
-
-                            int success =
-                                    jsonObject.getInt("success");
-
-                            String message =
-                                    jsonObject.getString("message");
-
-                            if (success == 1) {
-
-                                Toast.makeText(
-                                        LoginActivity.this,
-                                        message,
-                                        Toast.LENGTH_SHORT
-                                ).show();
-
-                                // Open HomeActivity
-                                Intent intent = new Intent(
-                                        LoginActivity.this,
-                                        HomeActivity.class
-                                );
-
-                                startActivity(intent);
-
-                                // Don't return to Login
-                                finish();
-
-                            } else {
-
-                                Toast.makeText(
-                                        LoginActivity.this,
-                                        message,
-                                        Toast.LENGTH_LONG
-                                ).show();
-                            }
-
-                        } catch (Exception e) {
-
-                            Toast.makeText(
-                                    LoginActivity.this,
-                                    "Invalid server response",
-                                    Toast.LENGTH_LONG
-                            ).show();
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(
-                            int statusCode,
-                            Header[] headers,
-                            byte[] responseBody,
-                            Throwable error) {
-
-                        btnLoginLogin.setEnabled(true);
-                        btnLoginLogin.setText("Login");
-
-                        Toast.makeText(
-                                LoginActivity.this,
-                                "Unable to connect to server",
-                                Toast.LENGTH_LONG
-                        ).show();
-                    }
-                }
-        );
+            Toast.makeText(
+                    LoginActivity.this,
+                    "Invalid email or password",
+                    Toast.LENGTH_LONG
+            ).show();
+        }
     }
 }
