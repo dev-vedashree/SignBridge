@@ -18,7 +18,7 @@
         android:layout_height="wrap_content"
         android:background="#F8FAFC">
 
-        <!-- TOP HEADER -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="220dp"
@@ -27,7 +27,7 @@
             android:paddingTop="55dp"
             android:background="#0B2A7A">
 
-            <!-- LOGO + NAME -->
+
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -61,7 +61,7 @@
 
             </LinearLayout>
 
-            <!-- WELCOME -->
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -76,7 +76,6 @@
         </LinearLayout>
 
 
-        <!-- LOGIN CARD -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -91,7 +90,7 @@
                 android:orientation="vertical"
                 android:paddingBottom="10dp">
 
-                <!-- LOGIN HERE -->
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -103,8 +102,6 @@
                     android:gravity="center"
                     android:layout_margin="20dp"/>
 
-
-                <!-- EMAIL -->
                 <EditText
                     android:id="@+id/etLoginEmail"
                     android:layout_width="match_parent"
@@ -119,7 +116,7 @@
                     android:inputType="textEmailAddress"/>
 
 
-                <!-- PASSWORD -->
+
                 <EditText
                     android:id="@+id/etLoginPassword"
                     android:layout_width="match_parent"
@@ -134,7 +131,7 @@
                     android:inputType="textPassword"/>
 
 
-                <!-- FORGOT PASSWORD -->
+
                 <TextView
                     android:id="@+id/tvLoginForgetPassword"
                     android:layout_width="match_parent"
@@ -150,7 +147,6 @@
                     android:focusable="true"/>
 
 
-                <!-- SHOW PASSWORD -->
                 <CheckBox
                     android:id="@+id/cbLoginShowHidePassword"
                     android:layout_width="match_parent"
@@ -165,7 +161,7 @@
                     android:buttonTint="#0B2A7A"/>
 
 
-                <!-- LOGIN BUTTON -->
+
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnLoginLogin"
                     android:layout_width="match_parent"
@@ -179,9 +175,6 @@
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:backgroundTint="#08A6A8"/>
-
-
-                <!-- REGISTER -->
                 <TextView
                     android:id="@+id/tvLogin"
                     android:layout_width="match_parent"
