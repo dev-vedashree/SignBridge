@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:background="#F8FCFD"
+    tools:context="SplashActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center">
+
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="250dp"
+        android:layout_height="170dp"
+        android:layout_marginTop="50dp"
+        android:contentDescription="SignBridge Logo"
+        android:scaleType="fitCenter"
+        android:translationY="100dp"
+        android:src="@drawable/signlogo" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="31dp"
+        android:layout_height="wrap_content"
+        android:translationY="200dp"
+        android:indeterminateTint="#08A6A6" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginTop="200dp"
+        android:adjustViewBounds="false"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bottom_waves_edge_to_edge" />
+
+
+</LinearLayout>
