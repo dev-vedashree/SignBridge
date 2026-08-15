@@ -30,7 +30,7 @@ public class HomeActivity extends AppCompatActivity {
 
             loadFragment(new HomeFragment());
 
-            homeBottomNav.setSelectedItemId(R.id.nav_home);
+            homeBottomNav.setSelectedItemId(R.id.nev_home);
         }
 
 

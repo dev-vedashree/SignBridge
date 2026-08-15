@@ -1,5 +1,6 @@
 package com.mountreach.signbridge;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
@@ -9,6 +10,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.signbridge.LoginActivity;
+import com.example.signbridge.Urls;
 import com.loopj.android.http.AsyncHttpClient;
 import com.loopj.android.http.AsyncHttpResponseHandler;
 import com.loopj.android.http.RequestParams;
@@ -29,6 +32,7 @@ public class RegistrationActivity extends AppCompatActivity {
 
     AsyncHttpClient client;
 
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -52,8 +56,8 @@ public class RegistrationActivity extends AppCompatActivity {
         etRegistrationConfirmPassword =
                 findViewById(R.id.etRegistrationConfirmPassword);
 
-        btnRegistrationRegister =
-                findViewById(R.id.btnRegistrationRegister);
+       // btnRegistrationRegister =
+               // findViewById(R.id.btnRegistrationRegister);
 
         client = new AsyncHttpClient();
 
