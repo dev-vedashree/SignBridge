@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <ScrollView
+        android:orientation="vertical"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F8FAFC"
+        tools:context=".RegistrationActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="290dp"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingTop="55dp"
+        android:background="#0B2A7A">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:text="Sign Up"
+            android:textColor="@color/white"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="700dp"
+                app:cardCornerRadius="16dp"
+                android:layout_marginTop="110dp"
+                app:background="@color/white"
+                app:cardElevation="16dp"
+                android:layout_gravity="center">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/white"
+
+                    android:orientation="vertical">
+
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="50sp"
+                        android:id="@+id/etRegistrationName"
+                        android:hint="Full Name"
+                        android:textColorHint="#979494"
+                        android:textColor="@color/black"
+                        android:layout_margin="16sp"
+                        android:drawableStart="@drawable/outline_account_circle_24"
+                        android:background="@drawable/edittext_bg"
+                        android:textSize="16sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:inputType="textPersonName" />
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:id="@+id/etRegistrationMobileno"
+                        android:hint="Phone Number"
+                        android:background="@drawable/edittext_bg"
+                        android:drawableStart="@drawable/outline_call_24"
+                        android:textColorHint="#979494"
+                        android:textColor="@color/black"
+                        android:textSize="16sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_margin="16dp"
+                        android:inputType="number" />
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:id="@+id/etRegistrationEmail"
+                        android:background="@drawable/edittext_bg"
+                        android:hint="Email"
+                        android:textColorHint="#979494"
+                        android:drawableStart="@drawable/outline_attach_email_24"
+                        android:fontFamily="sans-serif-medium"
+                        android:textSize="16dp"
+                        android:inputType="textEmailAddress"
+                        android:layout_margin="16sp" />
+
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:id="@+id/etRegistrationPassword"
+                        android:hint="Password"
+                        android:textColorHint="#979494"
+                        android:background="@drawable/edittext_bg"
+                        android:fontFamily="sans-serif-medium"
+                        android:textSize="16dp"
+                        android:drawableStart="@drawable/outline_bookmark_add_24"
+                        android:inputType="textPassword"
+                        android:layout_margin="16sp" />
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:id="@+id/etRegistrationConfirmPassword"
+                        android:hint="Confirm Password"
+                        android:textColorHint="#979494"
+                        android:textColor="@color/black"
+                        android:background="@drawable/edittext_bg"
+                        android:textSize="16sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:drawableStart="@drawable/outline_bookmark_add_24"
+                        android:layout_margin="16dp"
+                        android:inputType="textPassword" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:layout_width="190dp"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/btnRegistrationRegister"
+                        android:text="Register"
+                        android:textSize="16sp"
+                        android:textColor="@color/white"
+                        android:fontFamily="sans-serif-black"
+                        android:layout_gravity="center"
+                        android:backgroundTint="#08A6A8"/>
+
+
+
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+
+
+        </LinearLayout>
+
+
+
+
+
+    </ScrollView>
