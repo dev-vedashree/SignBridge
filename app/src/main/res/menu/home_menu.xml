@@ -20,10 +20,5 @@
             android:id="@+id/menuAboutUs"
             android:title="About us"
             app:showAsAction="never"/>
-        <item
-            android:id="@+id/menuHomeLogout"
-            android:title="Logout"
-            app:showAsAction="never"
-            android:iconTint="@color/white"
-            />
+       
 </menu>
