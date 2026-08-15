@@ -299,8 +299,8 @@
                 android:padding="16dp"
                 android:text="👋   Hello "
                 android:textColor="#172B4D"
-                android:textSize="15sp"
-                android:background="@drawable/phrase_card" />
+                android:textSize="15sp"/>
+
 
             <TextView
                 android:layout_width="match_parent"
@@ -310,8 +310,7 @@
                 android:padding="16dp"
                 android:text="🆘   I need help"
                 android:textColor="#172B4D"
-                android:textSize="15sp"
-                android:background="@drawable/phrase_card" />
+                android:textSize="15sp"/>
 
             <TextView
                 android:layout_width="match_parent"
@@ -321,8 +320,7 @@
                 android:padding="16dp"
                 android:text="🏥   I need a doctor             ♡"
                 android:textColor="#172B4D"
-                android:textSize="15sp"
-                android:background="@drawable/phrase_card" />
+                android:textSize="15sp"/>
 
         </LinearLayout>
 
