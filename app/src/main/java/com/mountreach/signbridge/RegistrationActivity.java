@@ -1,6 +1,5 @@
 package com.mountreach.signbridge;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
@@ -10,8 +9,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.signbridge.LoginActivity;
-import com.example.signbridge.Urls;
 import com.loopj.android.http.AsyncHttpClient;
 import com.loopj.android.http.AsyncHttpResponseHandler;
 import com.loopj.android.http.RequestParams;
@@ -28,19 +25,17 @@ public class RegistrationActivity extends AppCompatActivity {
     EditText etRegistrationPassword;
     EditText etRegistrationConfirmPassword;
 
-    androidx.appcompat.widget.AppCompatButton btnRegistrationRegister;
+    androidx.appcompat.widget.AppCompatButton btnRegistration;
 
     AsyncHttpClient client;
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_registration);
 
-        // Initialization
-
+        // Initialize views
         etRegistrationName =
                 findViewById(R.id.etRegistrationName);
 
@@ -56,35 +51,26 @@ public class RegistrationActivity extends AppCompatActivity {
         etRegistrationConfirmPassword =
                 findViewById(R.id.etRegistrationConfirmPassword);
 
-       // btnRegistrationRegister =
-               // findViewById(R.id.btnRegistrationRegister);
+        btnRegistration =
+                findViewById(R.id.btnRegistration);
 
         client = new AsyncHttpClient();
 
-
-        // Register Button
-
-        btnRegistrationRegister.setOnClickListener(
-                new View.OnClickListener() {
-
-                    @Override
-                    public void onClick(View v) {
-
-                        registerUser();
-                    }
-                }
-        );
+        // Register button
+        btnRegistration.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                registerUser();
+            }
+        });
     }
-
-
-    // Registration Method
 
     private void registerUser() {
 
         String name =
                 etRegistrationName.getText().toString().trim();
 
-        String mobileno =
+        String mobile =
                 etRegistrationMobileno.getText().toString().trim();
 
         String email =
@@ -94,127 +80,84 @@ public class RegistrationActivity extends AppCompatActivity {
                 etRegistrationPassword.getText().toString().trim();
 
         String confirmPassword =
-                etRegistrationConfirmPassword
-                        .getText()
-                        .toString()
-                        .trim();
+                etRegistrationConfirmPassword.getText().toString().trim();
 
-
-        // ---------------- VALIDATION ----------------
-
+        // Name validation
         if (name.isEmpty()) {
-
-            etRegistrationName.setError(
-                    "Enter your full name"
-            );
-
+            etRegistrationName.setError("Enter your name");
             etRegistrationName.requestFocus();
             return;
         }
 
-
-        if (mobileno.isEmpty()) {
-
-            etRegistrationMobileno.setError(
-                    "Enter phone number"
-            );
-
+        // Mobile validation
+        if (mobile.isEmpty()) {
+            etRegistrationMobileno.setError("Enter your phone number");
             etRegistrationMobileno.requestFocus();
             return;
         }
 
-
-        if (mobileno.length() != 10) {
-
+        if (mobile.length() != 10) {
             etRegistrationMobileno.setError(
-                    "Enter a valid 10 digit phone number"
+                    "Enter a valid 10-digit phone number"
             );
-
             etRegistrationMobileno.requestFocus();
             return;
         }
 
-
+        // Email validation
         if (email.isEmpty()) {
-
-            etRegistrationEmail.setError(
-                    "Enter your email"
-            );
-
+            etRegistrationEmail.setError("Enter your email");
             etRegistrationEmail.requestFocus();
             return;
         }
 
-
-        if (!Patterns.EMAIL_ADDRESS
-                .matcher(email)
-                .matches()) {
-
-            etRegistrationEmail.setError(
-                    "Enter a valid email"
-            );
-
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etRegistrationEmail.setError("Enter a valid email");
             etRegistrationEmail.requestFocus();
             return;
         }
 
-
+        // Password validation
         if (password.isEmpty()) {
-
-            etRegistrationPassword.setError(
-                    "Enter password"
-            );
-
+            etRegistrationPassword.setError("Enter your password");
             etRegistrationPassword.requestFocus();
             return;
         }
-
 
         if (password.length() < 6) {
-
             etRegistrationPassword.setError(
-                    "Password must contain at least 6 characters"
+                    "Password must be at least 6 characters"
             );
-
             etRegistrationPassword.requestFocus();
             return;
         }
 
-
+        // Confirm password
         if (confirmPassword.isEmpty()) {
-
             etRegistrationConfirmPassword.setError(
                     "Confirm your password"
             );
-
             etRegistrationConfirmPassword.requestFocus();
             return;
         }
 
-
         if (!password.equals(confirmPassword)) {
-
             etRegistrationConfirmPassword.setError(
                     "Passwords do not match"
             );
-
             etRegistrationConfirmPassword.requestFocus();
             return;
         }
 
-
-        // ---------------- REQUEST PARAMETERS ----------------
-
+        // Request parameters
         RequestParams params = new RequestParams();
 
         params.put("name", name);
-        params.put("mobileno", mobileno);
+        params.put("mobile", mobile);
         params.put("email", email);
         params.put("password", password);
 
-
-        // ---------------- API REQUEST ----------------
-
+        // API request
         client.post(
                 Urls.REGISTER_USER_API,
                 params,
@@ -222,16 +165,11 @@ public class RegistrationActivity extends AppCompatActivity {
 
                     @Override
                     public void onStart() {
-
                         super.onStart();
 
-                        btnRegistrationRegister
-                                .setEnabled(false);
-
-                        btnRegistrationRegister
-                                .setText("Registering...");
+                        btnRegistration.setEnabled(false);
+                        btnRegistration.setText("Registering...");
                     }
-
 
                     @Override
                     public void onSuccess(
@@ -239,12 +177,8 @@ public class RegistrationActivity extends AppCompatActivity {
                             Header[] headers,
                             byte[] responseBody) {
 
-                        btnRegistrationRegister
-                                .setEnabled(true);
-
-                        btnRegistrationRegister
-                                .setText("Register");
-
+                        btnRegistration.setEnabled(true);
+                        btnRegistration.setText("Register");
 
                         try {
 
@@ -254,38 +188,28 @@ public class RegistrationActivity extends AppCompatActivity {
                             JSONObject jsonObject =
                                     new JSONObject(response);
 
-
                             int success =
-                                    jsonObject
-                                            .getInt("success");
-
+                                    jsonObject.getInt("success");
 
                             String message =
-                                    jsonObject
-                                            .getString("message");
-
+                                    jsonObject.getString("message");
 
                             if (success == 1) {
 
                                 Toast.makeText(
                                         RegistrationActivity.this,
                                         message,
-                                        Toast.LENGTH_LONG
+                                        Toast.LENGTH_SHORT
                                 ).show();
 
-
-                                // Go to Login
-
-                                Intent intent =
-                                        new Intent(
-                                                RegistrationActivity.this,
-                                                LoginActivity.class
-                                        );
+                                // Go back to Login
+                                Intent intent = new Intent(
+                                        RegistrationActivity.this,
+                                        LoginActivity.class
+                                );
 
                                 startActivity(intent);
-
                                 finish();
-
 
                             } else {
 
@@ -295,7 +219,6 @@ public class RegistrationActivity extends AppCompatActivity {
                                         Toast.LENGTH_LONG
                                 ).show();
                             }
-
 
                         } catch (Exception e) {
 
@@ -307,7 +230,6 @@ public class RegistrationActivity extends AppCompatActivity {
                         }
                     }
 
-
                     @Override
                     public void onFailure(
                             int statusCode,
@@ -315,12 +237,8 @@ public class RegistrationActivity extends AppCompatActivity {
                             byte[] responseBody,
                             Throwable error) {
 
-                        btnRegistrationRegister
-                                .setEnabled(true);
-
-                        btnRegistrationRegister
-                                .setText("Register");
-
+                        btnRegistration.setEnabled(true);
+                        btnRegistration.setText("Register");
 
                         Toast.makeText(
                                 RegistrationActivity.this,

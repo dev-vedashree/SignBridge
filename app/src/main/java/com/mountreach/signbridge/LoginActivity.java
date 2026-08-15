@@ -1,4 +1,4 @@
-package com.example.signbridge;
+package com.mountreach.signbridge;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -9,16 +9,12 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.Button;
-import android.widget.CompoundButton;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.loopj.android.http.AsyncHttpClient;
-import cz.msebera.android.httpclient.Header;
 import com.loopj.android.http.AsyncHttpResponseHandler;
-import com.loopj.android.http.RequestHandle;
 import com.loopj.android.http.RequestParams;
-import com.mountreach.signbridge.R;
 
 import org.json.JSONObject;
 
@@ -40,7 +36,6 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(R.layout.activity_login);
 
         // Initialization
-
         etLoginEmail = findViewById(R.id.etLoginEmail);
         etLoginPassword = findViewById(R.id.etLoginPassword);
 
@@ -58,21 +53,15 @@ public class LoginActivity extends AppCompatActivity {
 
         client = new AsyncHttpClient();
 
-
         // Login button
-
         btnLoginLogin.setOnClickListener(new View.OnClickListener() {
-
             @Override
             public void onClick(View v) {
-
                 loginUser();
             }
         });
 
-
         // Show / Hide Password
-
         cbLoginShowHidePassword.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> {
 
@@ -97,11 +86,8 @@ public class LoginActivity extends AppCompatActivity {
                 }
         );
 
-
         // Register
-
         tvLogin.setOnClickListener(new View.OnClickListener() {
-
             @Override
             public void onClick(View v) {
 
@@ -114,12 +100,9 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
-
         // Forgot Password
-
         tvLoginForgetPassword.setOnClickListener(
                 new View.OnClickListener() {
-
                     @Override
                     public void onClick(View v) {
 
@@ -133,9 +116,7 @@ public class LoginActivity extends AppCompatActivity {
         );
     }
 
-
     // Login Method
-
     private void loginUser() {
 
         String email =
@@ -144,16 +125,13 @@ public class LoginActivity extends AppCompatActivity {
         String password =
                 etLoginPassword.getText().toString().trim();
 
-
         // Validation
-
         if (email.isEmpty()) {
 
             etLoginEmail.setError("Enter your email");
             etLoginEmail.requestFocus();
             return;
         }
-
 
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
 
@@ -162,7 +140,6 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-
         if (password.isEmpty()) {
 
             etLoginPassword.setError("Enter your password");
@@ -170,18 +147,12 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-
-        // Request parameters
-
         RequestParams params = new RequestParams();
 
         params.put("email", email);
         params.put("password", password);
 
-
-        // API Request
-
-        RequestHandle post = client.post(
+        client.post(
                 Urls.LOGIN_USER_API,
                 params,
                 new AsyncHttpResponseHandler() {
@@ -193,7 +164,6 @@ public class LoginActivity extends AppCompatActivity {
                         btnLoginLogin.setEnabled(false);
                         btnLoginLogin.setText("Logging in...");
                     }
-
 
                     @Override
                     public void onSuccess(
@@ -218,7 +188,6 @@ public class LoginActivity extends AppCompatActivity {
                             String message =
                                     jsonObject.getString("message");
 
-
                             if (success == 1) {
 
                                 Toast.makeText(
@@ -227,12 +196,10 @@ public class LoginActivity extends AppCompatActivity {
                                         Toast.LENGTH_SHORT
                                 ).show();
 
-
-                                // Open MainActivity
-
+                                // Open HomeActivity
                                 Intent intent = new Intent(
                                         LoginActivity.this,
-                                        MainActivity.class
+                                        HomeActivity.class
                                 );
 
                                 startActivity(intent);
@@ -249,7 +216,6 @@ public class LoginActivity extends AppCompatActivity {
                                 ).show();
                             }
 
-
                         } catch (Exception e) {
 
                             Toast.makeText(
@@ -259,7 +225,6 @@ public class LoginActivity extends AppCompatActivity {
                             ).show();
                         }
                     }
-
 
                     @Override
                     public void onFailure(

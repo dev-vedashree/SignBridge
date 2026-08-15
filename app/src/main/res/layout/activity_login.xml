@@ -45,7 +45,7 @@
              android:layout_height="wrap_content"
              android:text="Mate"
              android:textColor="#08A6A8"
-             android:textSize="31dp"
+             android:textSize="31sp"
              android:textStyle="bold"
              android:fontFamily="sans-serif"/>
 
@@ -65,7 +65,7 @@
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="16sp"
         app:cardBackgroundColor="@color/white"
         app:cardElevation="16dp"
         android:layout_marginBottom="200dp"
@@ -138,7 +138,7 @@
                 />
 
             <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnLogout"
+                android:id="@+id/btnLoginLogin"
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
                 android:layout_marginStart="16dp"

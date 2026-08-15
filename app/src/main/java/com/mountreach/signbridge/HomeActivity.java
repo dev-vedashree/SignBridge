@@ -24,8 +24,6 @@ public class HomeActivity extends AppCompatActivity {
         // Initialization
         homeBottomNav = findViewById(R.id.homeBottomNav);
 
-
-        // Open Home Fragment by default
         if (savedInstanceState == null) {
 
             loadFragment(new HomeFragment());
